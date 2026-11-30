@@ -1,6 +1,6 @@
 -- Compass_Heading
 -- Digital circuit that, given two 8bit C2 magnetometer inputs and stored biases,
--- computes the heading direction as an angle theta
+-- computes the heading direction as unsigned 11bit angle, theta
 library IEEE;
 use IEEE.std_logic_1164.all;
 
@@ -12,7 +12,7 @@ entity Compass_Heading is
         a_bias : in  std_logic;                    -- Y bias enable
         b      : in  std_logic_vector(7 downto 0); -- X magnetic field intensity
         b_bias : in  std_logic;                    -- X bias enable
-        theta  : out std_logic_vector(10 downto 0) -- angle direction
+        theta  : out std_logic_vector(10 downto 0) -- angle
     );
 end entity;
 
@@ -98,7 +98,7 @@ architecture struct of Compass_Heading is
     ---------------------------
     -- SIGNALS DECLARATIONS
     ---------------------------
-    -- input register barrier's output signals
+    -- output signals of input barrier registers 
     signal a_reg      : std_logic_vector(7 downto 0);
     signal b_reg      : std_logic_vector(7 downto 0);
     signal a_bias_reg : std_logic_vector(7 downto 0);

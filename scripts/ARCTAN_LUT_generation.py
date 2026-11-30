@@ -19,8 +19,8 @@ fname = mname + ".vhd"
 
 out_file = open(fname, "w")
 out_file.write("library IEEE;\n")
-out_file.write("\tuse IEEE.std_logic_1164.all;\n")
-out_file.write("\tuse IEEE.numeric_std.all;\n")
+out_file.write("use IEEE.std_logic_1164.all;\n")
+out_file.write("use IEEE.numeric_std.all;\n")
 out_file.write("\n")
 out_file.write("entity " + mname + " is\n")
 out_file.write("\tport (\n")
@@ -35,7 +35,7 @@ out_file.write("\ttype LUT_t is array (natural range 0 to " + str(N_LUT_line-1) 
 out_file.write("\tconstant LUT: LUT_t := (\n")
 
 # arctan(quot) calculation
-# for 'a' near 512 atan(a/512) would be near 45 degree and its
+# for 'a' near 512, atan(a/512) would be near 45 degree and its
 # representation is about 2^11/8 = 256, overflowing the 8bit
 # unsigned output. in this case the output is capped at 255
 for a in range(N_LUT_line):

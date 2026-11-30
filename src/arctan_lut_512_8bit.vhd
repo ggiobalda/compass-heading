@@ -1,6 +1,6 @@
 library IEEE;
-	use IEEE.std_logic_1164.all;
-	use IEEE.numeric_std.all;
+use IEEE.std_logic_1164.all;
+use IEEE.numeric_std.all;
 
 entity arctan_lut_512_8bit is
 	port (

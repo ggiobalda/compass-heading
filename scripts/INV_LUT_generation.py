@@ -16,8 +16,8 @@ fname = mname + ".vhd"
 
 out_file = open(fname, "w")
 out_file.write("library IEEE;\n")
-out_file.write("\tuse IEEE.std_logic_1164.all;\n")
-out_file.write("\tuse IEEE.numeric_std.all;\n")
+out_file.write("use IEEE.std_logic_1164.all;\n")
+out_file.write("use IEEE.numeric_std.all;\n")
 out_file.write("\n")
 out_file.write("entity " + mname + " is\n")
 out_file.write("\tport (\n")

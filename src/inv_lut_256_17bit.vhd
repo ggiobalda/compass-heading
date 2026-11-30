@@ -1,6 +1,6 @@
 library IEEE;
-	use IEEE.std_logic_1164.all;
-	use IEEE.numeric_std.all;
+use IEEE.std_logic_1164.all;
+use IEEE.numeric_std.all;
 
 entity inv_lut_256_17bit is
 	port (

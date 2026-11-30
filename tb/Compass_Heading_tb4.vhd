@@ -1,6 +1,6 @@
 -- Compass_Heading_tb4
--- Complete testbench verifying bias calibration, cardinal axes,
--- all 8 octants, corner cases (+-255, 45 deg, 0/0 hold), and reset
+-- Complete testbench used to verify bias calibration, cardinal axes,
+-- all 8 octants, edge cases (+-255, 45 deg, 0/0 hold) and reset
 library IEEE;
 use IEEE.std_logic_1164.all;
 use IEEE.numeric_std.all;
@@ -61,86 +61,86 @@ begin
                     a_bias_ext <= '1';
                     b_bias_ext <= '1';
 
-                -- cardinal 0 deg (+X): a_cal = 0, b_cal = +80 -> theta = 0
+                -- 0 deg (+X): a_cal=0, b_cal=+80 -> theta=0
                 when 2 =>
                     a_ext      <= std_logic_vector(to_signed(10, 8));
                     b_ext      <= std_logic_vector(to_signed(60, 8));
                     a_bias_ext <= '0';
                     b_bias_ext <= '0';
 
-                -- cardinal 90 deg (+Y): a_cal = +80, b_cal = 0 -> theta = 512
+                -- 90 deg (+Y): a_cal=+80, b_cal=0 -> theta=512
                 when 5 =>
                     a_ext <= std_logic_vector(to_signed(90, 8));
                     b_ext <= std_logic_vector(to_signed(-20, 8));
 
-                -- cardinal 180 deg (-X): a_cal = 0, b_cal = -80 -> theta = 1024
+                -- 180 deg (-X): a_cal=0, b_cal=-80 -> theta=1024
                 when 8 =>
                     a_ext <= std_logic_vector(to_signed(10, 8));
                     b_ext <= std_logic_vector(to_signed(-100, 8));
 
-                -- cardinal 270 deg (-Y): a_cal = -80, b_cal = 0 -> theta = 1536
+                -- 270 deg (-Y): a_cal=-80, b_cal=0 -> theta=1536
                 when 11 =>
                     a_ext <= std_logic_vector(to_signed(-70, 8));
                     b_ext <= std_logic_vector(to_signed(-20, 8));
 
-                -- octant 0 (0..45 deg): a_cal = +40, b_cal = +80 -> theta = 151 (~26.54 deg)
+                -- first octant [0,45]deg: a_cal=+40, b_cal=+80 -> theta=151 (~26.54 deg)
                 when 14 =>
                     a_ext <= std_logic_vector(to_signed(50, 8));
                     b_ext <= std_logic_vector(to_signed(60, 8));
 
-                -- octant 1 (45..90 deg): a_cal = +80, b_cal = +40 -> theta = 361 (~63.46 deg)
+                -- second octant [45,90]deg: a_cal=+80, b_cal=+40 -> theta=361 (~63.46 deg)
                 when 17 =>
                     a_ext <= std_logic_vector(to_signed(90, 8));
                     b_ext <= std_logic_vector(to_signed(20, 8));
 
-                -- octant 2 (90..135 deg): a_cal = +80, b_cal = -40 -> theta = 663 (~116.54 deg)
+                -- third octant [90,135]deg: a_cal=+80, b_cal=-40 -> theta=663 (~116.54 deg)
                 when 20 =>
                     a_ext <= std_logic_vector(to_signed(90, 8));
                     b_ext <= std_logic_vector(to_signed(-60, 8));
 
-                -- octant 3 (135..180 deg): a_cal = +40, b_cal = -80 -> theta = 873 (~153.46 deg)
+                -- fourth octant [135,180]deg: a_cal=+40, b_cal=-80 -> theta=873 (~153.46 deg)
                 when 23 =>
                     a_ext <= std_logic_vector(to_signed(50, 8));
                     b_ext <= std_logic_vector(to_signed(-100, 8));
 
-                -- octant 4 (180..225 deg): a_cal = -40, b_cal = -80 -> theta = 1175 (~206.54 deg)
+                -- fifth octant [180,225]deg: a_cal=-40, b_cal=-80 -> theta=1175 (~206.54 deg)
                 when 26 =>
                     a_ext <= std_logic_vector(to_signed(-30, 8));
                     b_ext <= std_logic_vector(to_signed(-100, 8));
 
-                -- octant 5 (225..270 deg): a_cal = -80, b_cal = -40 -> theta = 1385 (~243.46 deg)
+                -- sixth octant [225,270]deg: a_cal=-80, b_cal=-40 -> theta=1385 (~243.46 deg)
                 when 29 =>
                     a_ext <= std_logic_vector(to_signed(-70, 8));
                     b_ext <= std_logic_vector(to_signed(-60, 8));
 
-                -- octant 6 (270..315 deg): a_cal = -80, b_cal = +40 -> theta = 1687 (~296.54 deg)
+                -- seventh octant [270,315]deg: a_cal=-80, b_cal=+40 -> theta=1687 (~296.54 deg)
                 when 32 =>
                     a_ext <= std_logic_vector(to_signed(-70, 8));
                     b_ext <= std_logic_vector(to_signed(20, 8));
 
-                -- octant 7 (315..360 deg): a_cal = -40, b_cal = +80 -> theta = 1897 (~333.46 deg)
+                -- eighth octant [315,360]deg: a_cal=-40, b_cal=+80 -> theta=1897 (~333.46 deg)
                 when 35 =>
                     a_ext <= std_logic_vector(to_signed(-30, 8));
                     b_ext <= std_logic_vector(to_signed(60, 8));
 
-                -- corner: 45 deg diagonal with den = 3 (prod(17) saturation) -> theta = 255
+                -- 45 deg diagonal with den=3 (prod(17) saturation) -> theta=255
                 when 38 =>
                     a_ext <= std_logic_vector(to_signed(13, 8));
                     b_ext <= std_logic_vector(to_signed(-17, 8));
 
-                -- corner: (0, 0) division-by-zero -> zero_div = '1', theta holds 255
+                -- (0, 0) division-by-zero -> zero_div='1', theta holds 255
                 when 41 =>
                     a_ext <= std_logic_vector(to_signed(10, 8));
                     b_ext <= std_logic_vector(to_signed(-20, 8));
 
-                -- corner: Load max opposite biases: a_bias = +127, b_bias = -128
+                -- max opposite biases: a_bias=+127, b_bias=-128
                 when 44 =>
                     a_ext      <= std_logic_vector(to_signed(127, 8));
                     a_bias_ext <= '1';
                     b_ext      <= std_logic_vector(to_signed(-128, 8));
                     b_bias_ext <= '1';
 
-                -- corner: 315 deg diagonal at +-255 max C2 difference -> theta = 1793 (~315.18 deg)
+                -- 315 deg diagonal at +-255 max C2 difference -> theta=1793 (~315.18 deg)
                 when 45 =>
                     a_bias_ext <= '0';
                     b_bias_ext <= '0';

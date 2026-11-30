@@ -1,7 +1,6 @@
 -- Angle_Reconstruct
--- Combinational logic that reconstructs the full-scale angle,
--- given a base angle, swap bit to determine the octant and axis
--- signs to determine the quadrant
+-- Combinational logic that reconstructs the full-scale angle given a base angle,
+-- a swap bit to determine the octant and axis signs to determine the quadrant
 
 library IEEE;
 use IEEE.std_logic_1164.all;
@@ -19,7 +18,7 @@ end entity;
 
 architecture beh of Angle_Reconstruct is
 
-    -- useful angles in the 11 bits full-scale angle range (2048 possible values) 
+    -- useful angles in the 11 bits (2048 values) full-scale angle range
     constant DEG_90  : unsigned(10 downto 0) := to_unsigned(512, 11);  --  90 deg = 2048 / 4
     constant DEG_180 : unsigned(10 downto 0) := to_unsigned(1024, 11); -- 180 deg = 2048 / 2
 
